@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CubeMaster - The Ultimate Rubik's Cube Resource</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cube-face {
+            width: 100px;
+            height: 100px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 2px;
+            padding: 5px;
+            background-color: #111;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .cube-sticker {
+            border-radius: 3px;
+            transition: transform 0.3s ease;
+        }
+        .cube-sticker:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(255,255,255,0.7);
+        }
+        
+        .cube-3d {
+            transform-style: preserve-3d;
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: 50px auto;
+            animation: rotate 15s infinite linear;
+        }
+        
+        .cube-3d-face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 4px;
+            padding: 10px;
+            background-color: #111;
+            border: 2px solid #333;
+            box-sizing: border-box;
+            opacity: 0.9;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotateX(-20deg) rotateY(0deg) translateY(0); }
+            50% { transform: rotateX(-20deg) rotateY(180deg) translateY(-20px); }
+            100% { transform: rotateX(-20deg) rotateY(360deg) translateY(0); }
+        }
+        
+        .front { transform: translateZ(100px); }
+        .back { transform: rotateY(180deg) translateZ(100px); }
+        .right { transform: rotateY(90deg) translateZ(100px); }
+        .left { transform: rotateY(-90deg) translateZ(100px); }
+        .top { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-cube text-2xl"></i>
+                <span class="text-2xl font-bold">CubeMaster</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-yellow-300 transition-all relative group">
+                    Home
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#about" class="hover:text-yellow-300 transition-all relative group">
+                    About Cubes
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#tutorials" class="hover:text-yellow-300 transition-all relative group">
+                    Tutorials
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#records" class="hover:text-yellow-300 transition-all relative group">
+                    World Records
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#community" class="hover:text-yellow-300 transition-all relative group">
+                    Community
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <button class="md:hidden text-2xl" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-blue-700 px-4 py-2" id="mobile-menu">
+            <a href="#home" class="block py-2 hover:text-yellow-300 transition">Home</a>
+            <a href="#about" class="block py-2 hover:text-yellow-300 transition">About Cubes</a>
+            <a href="#tutorials" class="block py-2 hover:text-yellow-300 transition">Tutorials</a>
+            <a href="#records" class="block py-2 hover:text-yellow-300 transition">World Records</a>
+            <a href="#community" class="block py-2 hover:text-yellow-300 transition">Community</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-16 bg-gradient-to-b from-blue-500 to-purple-600 text-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Master the Rubik's Cube</h1>
+                <p class="text-xl mb-6">Join thousands of cubers worldwide in the fascinating world of speedcubing and puzzle solving.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105 animate-pulse hover:animate-none">
+                        Start Learning
+                    </button>
+                    <button class="bg-transparent border-2 border-white hover:bg-white hover:text-purple-600 font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105 animate-pulse hover:animate-none">
+                        Join Community
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="cube-3d">
+                    <div class="cube-3d-face front">
+                        <div class="bg-white"></div><div class="bg-white"></div><div class="bg-white"></div>
+                        <div class="bg-white"></div><div class="bg-white"></div><div class="bg-white"></div>
+                        <div class="bg-white"></div><div class="bg-white"></div><div class="bg-white"></div>
+                    </div>
+                    <div class="cube-3d-face back">
+                        <div class="bg-yellow-400"></div><div class="bg-yellow-400"></div><div class="bg-yellow-400"></div>
+                        <div class="bg-yellow-400"></div><div class="bg-yellow-400"></div><div class="bg-yellow-400"></div>
+                        <div class="bg-yellow-400"></div><div class="bg-yellow-400"></div><div class="bg-yellow-400"></div>
+                    </div>
+                    <div class="cube-3d-face right">
+                        <div class="bg-green-600"></div><div class="bg-green-600"></div><div class="bg-green-600"></div>
+                        <div class="bg-green-600"></div><div class="bg-green-600"></div><div class="bg-green-600"></div>
+                        <div class="bg-green-600"></div><div class="bg-green-600"></div><div class="bg-green-600"></div>
+                    </div>
+                    <div class="cube-3d-face left">
+                        <div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600"></div>
+                        <div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600"></div>
+                        <div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600"></div>
+                    </div>
+                    <div class="cube-3d-face top">
+                        <div class="bg-red-600"></div><div class="bg-red-600"></div><div class="bg-red-600"></div>
+                        <div class="bg-red-600"></div><div class="bg-red-600"></div><div class="bg-red-600"></div>
+                        <div class="bg-red-600"></div><div class="bg-red-600"></div><div class="bg-red-600"></div>
+                    </div>
+                    <div class="cube-3d-face bottom">
+                        <div class="bg-orange-500"></div><div class="bg-orange-500"></div><div class="bg-orange-500"></div>
+                        <div class="bg-orange-500"></div><div class="bg-orange-500"></div><div class="bg-orange-500"></div>
+                        <div class="bg-orange-500"></div><div class="bg-orange-500"></div><div class="bg-orange-500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">About Rubik's Cubes</h2>
+            
+            <div class="flex flex-col md:flex-row mb-12 items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">History of the Cube</h3>
+                    <p class="text-gray-700 mb-4">The Rubik's Cube was invented in 1974 by Hungarian sculptor and professor of architecture Ernő Rubik. Originally called the "Magic Cube," it was licensed to be sold by Ideal Toy Corp in 1980 and won the German Game of the Year special award for Best Puzzle that year.</p>
+                    <p class="text-gray-700">As of January 2009, 350 million cubes had been sold worldwide, making it the world's top-selling puzzle game and bestselling toy.</p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="cube-face">
+                        <div class="bg-red-600 cube-sticker"></div><div class="bg-red-600 cube-sticker"></div><div class="bg-red-600 cube-sticker"></div>
+                        <div class="bg-red-600 cube-sticker"></div><div class="bg-yellow-400 cube-sticker"></div><div class="bg-red-600 cube-sticker"></div>
+                        <div class="bg-red-600 cube-sticker"></div><div class="bg-red-600 cube-sticker"></div><div class="bg-red-600 cube-sticker"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row-reverse items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pl-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-purple-600">How It Works</h3>
+                    <p class="text-gray-700 mb-4">The standard Rubik's Cube has 6 faces, each covered by 9 stickers of one of six solid colors (traditionally white, yellow, blue, green, red, and orange).</p>
+                    <p class="text-gray-700">The puzzle consists of 26 unique miniature cubes (called "cubies") on the surface. Each of these cubies has one, two, or three colored stickers. The goal is to return the cube to a state where each face is a uniform color.</p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="cube-face">
+                        <div class="bg-white cube-sticker"></div><div class="bg-white cube-sticker"></div><div class="bg-white cube-sticker"></div>
+                        <div class="bg-white cube-sticker"></div><div class="bg-green-600 cube-sticker"></div><div class="bg-white cube-sticker"></div>
+                        <div class="bg-white cube-sticker"></div><div class="bg-white cube-sticker"></div><div class="bg-white cube-sticker"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section id="tutorials" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Learn to Solve</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all transform hover:scale-105 hover:shadow-xl hover:z-10 duration-300">
+                    <div class="h-48 bg-blue-500 flex items-center justify-center">
+                        <i class="fas fa-user-graduate text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-blue-600">Beginner's Method</h3>
+                        <p class="text-gray-700 mb-4">Learn the layer-by-layer method perfect for first-time solvers. Master the basics in just a few hours.</p>
+                        <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded transition">Start Learning</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition transform hover:scale-105">
+                    <div class="h-48 bg-purple-500 flex items-center justify-center">
+                        <i class="fas fa-tachometer-alt text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-purple-600">CFOP Method</h3>
+                        <p class="text-gray-700 mb-4">Advanced technique used by speedcubers. Learn F2L, OLL, and PLL algorithms to solve under 30 seconds.</p>
+                        <button class="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded transition">Master CFOP</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition transform hover:scale-105">
+                    <div class="h-48 bg-orange-500 flex items-center justify-center">
+                        <i class="fas fa-shapes text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-orange-600">Other Puzzles</h3>
+                        <p class="text-gray-700 mb-4">Expand your skills with 2x2, 4x4, Pyraminx, Megaminx, and other twisty puzzles.</p>
+                        <button class="bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded transition">Explore Puzzles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Records Section -->
+    <section id="records" class="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">World Records</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white bg-opacity-10 rounded-lg overflow-hidden">
+                    <thead class="bg-white bg-opacity-20">
+                        <tr>
+                            <th class="py-3 px-4 text-left">Event</th>
+                            <th class="py-3 px-4 text-left">Record</th>
+                            <th class="py-3 px-4 text-left">Holder</th>
+                            <th class="py-3 px-4 text-left">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-white border-opacity-10 hover:bg-white hover:bg-opacity-10 transition">
+                            <td class="py-3 px-4">3x3 Single</td>
+                            <td class="py-3 px-4">3.13 seconds</td>
+                            <td class="py-3 px-4">Max Park</td>
+                            <td class="py-3 px-4">June 11, 2023</td>
+                        </tr>
+                        <tr class="border-b border-white border-opacity-10 hover:bg-white hover:bg-opacity-10 transition">
+                            <td class="py-3 px-4">3x3 Average</td>
+                            <td class="py-3 px-4">4.48 seconds</td>
+                            <td class="py-3 px-4">Yiheng Wang</td>
+                            <td class="py-3 px-4">May 21, 2023</td>
+                        </tr>
+                        <tr class="border-b border-white border-opacity-10 hover:bg-white hover:bg-opacity-10 transition">
+                            <td class="py-3 px-4">4x4 Single</td>
+                            <td class="py-3 px-4">16.79 seconds</td>
+                            <td class="py-3 px-4">Max Park</td>
+                            <td class="py-3 px-4">November 6, 2022</td>
+                        </tr>
+                        <tr class="border-b border-white border-opacity-10 hover:bg-white hover:bg-opacity-10 transition">
+                            <td class="py-3 px-4">5x5 Single</td>
+                            <td class="py-3 px-4">33.02 seconds</td>
+                            <td class="py-3 px-4">Max Park</td>
+                            <td class="py-3 px-4">June 5, 2022</td>
+                        </tr>
+                        <tr class="hover:bg-white hover:bg-opacity-10 transition">
+                            <td class="py-3 px-4">3x3 Blindfolded</td>
+                            <td class="py-3 px-4">12.78 seconds</td>
+                            <td class="py-3 px-4">Tommy Cherry</td>
+                            <td class="py-3 px-4">June 12, 2022</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="bg-white text-blue-600 hover:bg-gray-200 font-bold py-3 px-6 rounded-lg transition transform hover:scale-105">
+                    View All Records
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Join Our Community</h2>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-purple-600">Connect With Cubers</h3>
+                        <p class="text-gray-700 mb-4">Join our growing community of over 50,000 cubers from around the world. Share your progress, ask questions, and participate in online competitions.</p>
+                        
+                        <div class="flex space-x-4 mb-6">
+                            <a href="#" class="text-blue-600 hover:text-blue-800 text-2xl transition-transform hover:scale-125 hover:-translate-y-1"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-pink-600 hover:text-pink-800 text-2xl transition-transform hover:scale-125 hover:-translate-y-1"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-red-600 hover:text-red-800 text-2xl transition-transform hover:scale-125 hover:-translate-y-1"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="text-gray-800 hover:text-black text-2xl transition-transform hover:scale-125 hover:-translate-y-1"><i class="fab fa-discord"></i></a>
+                        </div>
+                        
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded transition">
+                            Join Discord Server
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Upcoming Events</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">World Cube Association Championship 2023</h4>
+                                    <p class="text-sm text-gray-600">August 10-13, 2023 • Seoul, South Korea</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-100 text-purple-800 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Online Speedcubing League - Season 5</h4>
+                                    <p class="text-sm text-gray-600">Weekly competitions • Submit your solves online</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 text-green-800 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Local Meetup: New York Cubers</h4>
+                                    <p class="text-sm text-gray-600">Every Saturday • Central Park, NYC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to our newsletter for the latest tutorials, cube releases, and competition news.</p>
+            
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-l-lg focus:outline-none text-gray-800">
+                <button class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-6 py-3 rounded-r-lg transition">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-cube text-2xl text-blue-400"></i>
+                        <span class="text-2xl font-bold">CubeMaster</span>
+                    </div>
+                    <p class="text-gray-400">The ultimate resource for Rubik's Cube enthusiasts since 2015.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-blue-400">Learn</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Beginner's Guide</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Advanced Methods</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Algorithm Database</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Practice Tools</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-purple-400">Community</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Forums</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Competitions</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Meetups</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Leaderboards</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-green-400">Resources</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Cube Reviews</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Where to Buy</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">WCA Regulations</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 mb-4 md:mb-0">© 2023 CubeMaster. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
